@@ -4,7 +4,7 @@
 
 Name: libsoup
 Version: 2.42.2
-Release: 1%{?dist}
+Release: 3%{?dist}
 License: LGPLv2
 Group: Development/Libraries
 Summary: Soup, an HTTP library implementation
@@ -81,6 +81,12 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/*.la
 %{_datadir}/gtk-doc/html/%{name}-2.4
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.42.2-3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.42.2-2
+- Mass rebuild 2013-12-27
+
 * Mon Apr 29 2013 Kalev Lember <kalevlember@gmail.com> - 2.42.2-1
 - Update to 2.42.2
 
