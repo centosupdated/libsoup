@@ -1,16 +1,19 @@
-%define glib2_version 2.35.0
+%define glib2_version 2.38.0
 
 ### Abstract ###
 
 Name: libsoup
-Version: 2.42.2
+Version: 2.46.0
 Release: 3%{?dist}
 License: LGPLv2
 Group: Development/Libraries
 Summary: Soup, an HTTP library implementation
 URL: http://live.gnome.org/LibSoup
 #VCS: git:git://git.gnome.org/libsoup
-Source: http://download.gnome.org/sources/libsoup/2.42/libsoup-%{version}.tar.xz
+Source: http://download.gnome.org/sources/libsoup/2.46/libsoup-%{version}.tar.xz
+Patch1: bgo334021-tls-interaction.patch
+Patch2: rh1097202-crash-on-abort.patch
+
 Requires: glib-networking >= %{glib2_version}
 
 ### Build Dependencies ###
@@ -47,6 +50,8 @@ you to develop applications that use the libsoup library.
 
 %prep
 %setup -q
+%patch1 -p1 -b .tls-interaction
+%patch2 -p1 -b .crash-on-abort
 
 %build
 %configure --disable-static
@@ -81,6 +86,15 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/*.la
 %{_datadir}/gtk-doc/html/%{name}-2.4
 
 %changelog
+* Sun Oct 19 2014 Dan Winship <danw@redhat.com> - 2.46.0-3
+- Apply upstream patch to fix a crash in evolution (rh #1097202)
+
+* Thu Jul 24 2014 Dan Winship <danw@redhat.com> - 2.46.0-2
+- Apply upstream patch to add SoupSession:tls-interaction (rh #1104368)
+
+* Thu Jul 24 2014 Dan Winship <danw@redhat.com> - 2.46.0-1
+- Rebase to 2.46 (rh #1104368)
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.42.2-3
 - Mass rebuild 2014-01-24
 
@@ -254,7 +268,7 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/*.la
 * Wed Jun 23 2010 Matthew Barnes <mbarnes@redhat.com> - 2.31.2-3
 - libsoup-devel doesn't need gtk-doc (RH bug #604396).
 
-* Tue Jun 21 2010 Peter Robinson <pbrobinson@gmail.com> - 2.31.2-2
+* Mon Jun 21 2010 Peter Robinson <pbrobinson@gmail.com> - 2.31.2-2
 - enable introspection support
 
 * Thu May 27 2010 Matthias Clasen <mclasen@redhat.com> - 2.31.2-1
@@ -433,7 +447,7 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/*.la
 * Mon Jan 08 2007 Matthew Barnes <mbarnes@redhat.com> - 2.2.99-1
 - Update to 2.2.99
 
-* Mon Nov 21 2006 Matthew Barnes <mbarnes@redhat.com> - 2.2.98-1
+* Tue Nov 21 2006 Matthew Barnes <mbarnes@redhat.com> - 2.2.98-1
 - Update to 2.2.98
 - Remove patch for RH bug #215919 (fixed upstream).
 
@@ -598,7 +612,7 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/*.la
 * Mon Jun  9 2003 Jeremy Katz <katzj@redhat.com> 1.99.23-1
 - 1.99.23
 
-* Wed Jun 5 2003 Elliot Lee <sopwith@redhat.com>
+* Thu Jun 5 2003 Elliot Lee <sopwith@redhat.com>
 - rebuilt
 
 * Thu Jun  5 2003 Jeremy Katz <katzj@redhat.com> 1.99.22-2
