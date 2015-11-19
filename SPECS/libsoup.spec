@@ -1,18 +1,18 @@
-%define glib2_version 2.38.0
+%define glib2_version 2.42.0
 
 ### Abstract ###
 
 Name: libsoup
-Version: 2.46.0
+Version: 2.48.1
 Release: 3%{?dist}
 License: LGPLv2
 Group: Development/Libraries
 Summary: Soup, an HTTP library implementation
 URL: http://live.gnome.org/LibSoup
 #VCS: git:git://git.gnome.org/libsoup
-Source: http://download.gnome.org/sources/libsoup/2.46/libsoup-%{version}.tar.xz
-Patch1: bgo334021-tls-interaction.patch
-Patch2: rh1097202-crash-on-abort.patch
+Source: http://download.gnome.org/sources/libsoup/2.48/libsoup-%{version}.tar.xz
+Patch1: rh1088458-ntlm-fix.patch
+Patch2: rh1224989-make-check.patch
 
 Requires: glib-networking >= %{glib2_version}
 
@@ -24,6 +24,9 @@ BuildRequires: gobject-introspection-devel
 BuildRequires: intltool
 BuildRequires: libxml2-devel
 BuildRequires: sqlite-devel
+
+Requires: glib2%{?_isa} >= %{glib2_version}
+Requires: glib-networking%{?_isa} >= %{glib2_version}
 
 %description
 Libsoup is an HTTP library implementation in C. It was originally part
@@ -39,10 +42,7 @@ supported for those who want it).
 %package devel
 Summary: Header files for the Soup library
 Group: Development/Libraries
-Requires: %{name} = %{version}-%{release}
-Requires: glib2-devel >= %{glib2_version}
-Requires: gnutls-devel
-Requires: libxml2-devel
+Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 Libsoup is an HTTP library implementation in C. This package allows
@@ -50,8 +50,8 @@ you to develop applications that use the libsoup library.
 
 %prep
 %setup -q
-%patch1 -p1 -b .tls-interaction
-%patch2 -p1 -b .crash-on-abort
+%patch1 -p1 -b .ntlm-fix
+%patch2 -p1 -b .check
 
 %build
 %configure --disable-static
@@ -86,6 +86,13 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/*.la
 %{_datadir}/gtk-doc/html/%{name}-2.4
 
 %changelog
+* Tue May 26 2015 Dan Winship <danw@redhat.com> - 2.48.1-3
+- Fix "make check" when LC_ALL is set (rh #1224989)
+
+* Mon Apr 27 2015 Dan Winship <danw@redhat.com> - 2.48.1-2
+- Update to 2.48.1
+- Resolves: #1174446
+
 * Sun Oct 19 2014 Dan Winship <danw@redhat.com> - 2.46.0-3
 - Apply upstream patch to fix a crash in evolution (rh #1097202)
 
