@@ -4,7 +4,7 @@
 
 Name: libsoup
 Version: 2.48.1
-Release: 3%{?dist}
+Release: 6%{?dist}
 License: LGPLv2
 Group: Development/Libraries
 Summary: Soup, an HTTP library implementation
@@ -13,6 +13,9 @@ URL: http://live.gnome.org/LibSoup
 Source: http://download.gnome.org/sources/libsoup/2.48/libsoup-%{version}.tar.xz
 Patch1: rh1088458-ntlm-fix.patch
 Patch2: rh1224989-make-check.patch
+Patch3: rh1304238-ja-translation.patch
+Patch4: rh1302366-nul-in-headers.patch
+Patch5: rh1328453-ntlm-auth-failure.patch
 
 Requires: glib-networking >= %{glib2_version}
 
@@ -52,6 +55,9 @@ you to develop applications that use the libsoup library.
 %setup -q
 %patch1 -p1 -b .ntlm-fix
 %patch2 -p1 -b .check
+%patch3 -p1 -b .ja-translation
+%patch4 -p1 -b .nul-in-headers
+%patch5 -p1 -b .ntlm-auth-failure
 
 %build
 %configure --disable-static
@@ -86,6 +92,15 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/*.la
 %{_datadir}/gtk-doc/html/%{name}-2.4
 
 %changelog
+* Tue Apr 19 2016 Milan Crha <mcrha@redhat.com> - 2.48.1-6
+- NTLM auth failure with latest samba (rh #1328453)
+
+* Wed Apr 13 2016 Milan Crha <mcrha@redhat.com> - 2.48.1-5
+- soup_headers_parse: deal with NUL bytes in headers (rh #1302366)
+
+* Wed Apr 13 2016 Milan Crha <mcrha@redhat.com> - 2.48.1-4
+- Update ja.po translation file (rh #1304238)
+
 * Tue May 26 2015 Dan Winship <danw@redhat.com> - 2.48.1-3
 - Fix "make check" when LC_ALL is set (rh #1224989)
 
