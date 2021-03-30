@@ -2,12 +2,16 @@
 
 Name: libsoup
 Version: 2.62.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Soup, an HTTP library implementation
 
 License: LGPLv2
 URL: https://wiki.gnome.org/Projects/libsoup
 Source0: https://download.gnome.org/sources/%{name}/2.62/%{name}-%{version}.tar.xz
+
+Patch0001: 0001-WebSockets-ignore-any-messages-after-close-has-been-.patch
+Patch0002: 0002-WebSockets-allow-null-characters-in-text-messages-da.patch
+Patch0003: 0003-WebSockets-only-poll-IO-stream-when-needed.patch
 
 BuildRequires: chrpath
 BuildRequires: glib2-devel >= %{glib2_version}
@@ -82,6 +86,9 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/*.so
 %{_datadir}/vala/vapi/libsoup-2.4.vapi
 
 %changelog
+* Thu Aug 27 2020 Martin Pitt <mpitt@redhat.com> - 2.62.3-2
+- Some WebSocket fixes to unbreak cockpit-desktop (rhbz#1872270)
+
 * Fri Aug 10 2018 Kalev Lember <klember@redhat.com> - 2.62.3-1
 - Update to 2.62.3
 
